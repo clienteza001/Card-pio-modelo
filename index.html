@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio Modelo</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* CORES: troque aqui */
+:root{--p:#8f1d14;--s:#1f5c3f;--d:#ffb627;--bg:#f3f5f2;--t:#231a17}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.45 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:90px}
+h1,h2{font-family:'Alfa Slab One',Georgia,serif;font-weight:400}
+header{background:var(--p);color:#fff;padding:28px 16px;text-align:center;border-bottom:12px solid transparent;border-image:repeating-linear-gradient(90deg,var(--d) 0 18px,var(--s) 18px 36px) 12}
+h1{font-size:clamp(2rem,9vw,3.4rem);line-height:1.1}
+#status{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:20px;background:#fff;color:var(--t);font-weight:800}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;padding:10px 16px;border-radius:24px;background:var(--s);color:#fff;text-decoration:none;font-weight:600}
+main,footer{max-width:720px;margin:auto;padding:0 16px}
+section{scroll-margin-top:70px}
+h2{color:var(--p);margin:28px 0 8px}
+.item{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:16px 0;border-bottom:2px dotted #b9c2bb}
+.foto{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:11px;border:1px solid #8b948d;border-radius:8px;background:#fff;margin-top:6px}
+button{min-height:44px;padding:8px 18px;border:0;border-radius:24px;background:var(--p);color:#fff;font-weight:800;cursor:pointer}
+.item button{margin-top:8px}
+.preco{font-weight:800;color:var(--s)}
+#barra{position:fixed;bottom:12px;left:16px;right:16px;max-width:688px;margin:auto;background:var(--t);color:#fff;z-index:3}
+dialog{width:min(94vw,520px);max-height:92vh;border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(--t)}
+dialog::backdrop{background:#0009}
+dialog label{display:block;margin-top:12px;font-weight:600}
+.erro{display:block;color:#b00020;font-size:.9rem}
+.linha{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ccc}
+.linha button{min-width:44px;padding:0;margin-left:4px}
+.acoes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.sec{background:#fff;color:var(--t);border:1px solid #888}
+.wa{display:inline-block;background:var(--s);color:#fff;padding:12px 18px;border-radius:24px;text-decoration:none;font-weight:800}
+footer{text-align:center;padding-top:32px}
+.credito{display:block;margin-top:28px;font-size:.78rem;color:#56605a}
+.credito a{color:inherit}
+[hidden]{display:none!important}
+
+/* visual */
+:root{--p:#a3231a;--s:#1f5c3f;--d:#ffb627;--bg:#f4f5f3;--t:#1f1714}
+header{background:radial-gradient(circle at 50% 100%,#c4471c,#5c120d 45%,#1f0c09 80%);padding:36px 16px 28px;border-bottom:8px solid var(--d);border-image:none}
+.pizza{display:block;width:150px;height:150px;border-radius:50%;margin:0 auto 18px;border:12px solid #d99a4e;background:radial-gradient(circle,#b3261a 0 11px,transparent 12px) 0 0/44px 44px,radial-gradient(ellipse,#2f7a45 0 6px,transparent 7px) 17px 23px/53px 49px,radial-gradient(circle,#ffe9ad,#f4bd4f);box-shadow:0 0 45px #ff8a2a99}
+h1{color:#fff3d6}
+header p{font-size:1.1rem;margin-top:6px}
+nav{box-shadow:0 4px 12px #0001}
+nav a{background:#fff;color:var(--t);border:1px solid #d5dbd6}
+h2{font-size:1.6rem}
+.item{grid-template-columns:92px 1fr;background:#fff;border:0;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 6px 18px #2a150d14}
+.item h3{font-size:1.15rem}
+.preco{font-size:1.1rem;margin-top:4px}
+.foto{width:92px;height:92px;font-size:46px;background:#eef1f4}
+.foto.pz{border:8px solid #d99a4e;background:radial-gradient(circle,var(--c) 0 7px,transparent 8px) 2px 2px/28px 28px,radial-gradient(circle,#ffe9ad,#f4bd4f)}
+#barra{min-height:56px;box-shadow:0 8px 24px #0006;border:2px solid var(--d)}
+.wa{background:#0f766e;text-align:center}
+#enviar{flex:1}
+:root{--p:#0f766e;--s:#1f2937;--d:#f5b942}
+header{background:#111827;color:#fff;border-bottom:6px solid var(--d)}
+header svg{display:block;margin:auto}
+nav{background:#111827}
+nav a{background:#1f2937;color:#fff;border-color:#374151}
+h2{border-bottom:4px solid var(--d);padding-bottom:4px}
+section{scroll-margin-top:76px}
+.nota{background:#fff4cc;padding:10px 14px;border-radius:12px;margin-top:12px}
+header{background:radial-gradient(circle at 20% 0,#0f766e55,transparent 45%),radial-gradient(circle at 90% 100%,#f5b94233,transparent 40%),#111827}
+header p{opacity:.85;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chips span{background:#ffffff1c;border:1px solid #ffffff33;border-radius:20px;padding:5px 12px;font-size:.85rem}
+nav a.on{background:var(--d);color:#111;border-color:var(--d);font-weight:800}
+h2 small{font:600 .8rem Figtree,sans-serif;color:#6b7280;margin-left:6px}
+.item{transition:transform .15s}
+.item:active{transform:scale(.985)}
+.desc{color:#4b5563;font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tags i{font-style:normal;font-size:.72rem;background:#eef1f4;border-radius:10px;padding:2px 8px;color:#374151}
+.tags .novo{background:var(--d);color:#111;font-size:.72rem;border-radius:10px;padding:2px 9px}
+.tam{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tam span{background:#e7f3f1;border-radius:10px;padding:3px 9px;font-size:.85rem}
+.tam b{color:var(--p)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-bottom:22px}
+.info div{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px #1112}
+</style>
+</head>
+<body>
+<header><h1 style="position:absolute;left:-999px">Cardápio Modelo</h1>
+<svg viewBox="0 0 360 130" role="img" aria-label="Logo Cardápio Modelo" style="width:min(340px,92vw);overflow:visible">
+<circle cx="180" cy="46" r="34" fill="none" stroke="#f5b942" stroke-width="4"/>
+<text x="180" y="60" text-anchor="middle" font-size="38" fill="#f5b942" font-family="'Alfa Slab One',serif">M</text>
+<text x="180" y="112" text-anchor="middle" font-size="26" fill="#fff" textLength="320" lengthAdjust="spacingAndGlyphs" font-family="'Alfa Slab One',serif">CARDÁPIO MODELO</text></svg>
+<p>Escolha seus itens e envie o pedido pelo WhatsApp</p><span id="status"></span><div class="chips" id="chips"></div></header>
+<nav id="nav"></nav>
+<main><input id="busca" type="search" placeholder="Buscar produto pelo nome" aria-label="Buscar produto"><div id="menu"></div></main>
+<footer>
+<div class="info"><div><b>📍 Endereço</b><br>Rua Exemplo, 100, Centro<br>(endereço fictício)</div><div><b>🕕 Horário</b><br>Terça a domingo<br>das 18h às 23h</div><div><b>💳 Pagamento</b><br>Pix, crédito, débito<br>e dinheiro</div><div><b>📸 Instagram</b><br>@seunegocio</div></div>
+<a class="wa" id="falar" target="_blank" rel="noopener">Falar no WhatsApp</a>
+<span class="credito">Quer um cardápio assim? William Filipe web design<br><a id="credito" target="_blank" rel="noopener">31 989707090</a></span>
+</footer>
+<button id="barra"></button>
+
+<dialog id="dItem"><h2 id="iNome"></h2>
+<label id="lVar">Tamanho<select id="iVar"></select></label>
+<label id="lMeio">Meio a meio (vale o maior preço)<select id="iMeio"></select></label>
+<label id="lBorda">Borda<select id="iBorda"></select></label>
+<label>Observação (opcional)<input id="iObs" maxlength="80" placeholder="Ex.: sem cebola"></label>
+<div class="acoes"><button id="iAdd"></button><button class="sec" data-fechar>Voltar</button></div></dialog>
+
+<dialog id="dCarrinho"><h2>Seu pedido</h2><div id="lista"></div>
+<div class="acoes"><button id="finalizar">Finalizar pedido</button><button class="sec" data-fechar>Continuar escolhendo</button></div></dialog>
+
+<dialog id="dForm"><h2>Finalizar pedido</h2>
+<form id="form" novalidate>
+<label>Nome<input name="nome"></label>
+<label>Telefone ou WhatsApp<input name="tel" inputmode="numeric" placeholder="(31) 99999-9999"></label>
+<label>Tipo de pedido<select name="tipo"><option value="">Escolha</option><option>Entrega</option><option>Retirada</option></select></label>
+<div id="end" hidden><label>Rua<input name="rua"></label><label>Número<input name="num"></label><label>Bairro<input name="bairro"></label><label>Complemento<input name="comp"></label><label>Ponto de referência<input name="ref"></label></div>
+<label>Forma de pagamento<select name="pag"><option value="">Escolha</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select></label>
+<p id="aviso"></p>
+<div id="bTroco" hidden><label>Precisa de troco?<select name="precisa"><option value="">Escolha</option><option>Sim</option><option>Não</option></select></label>
+<label id="lValor" hidden>Troco para quanto?<input name="valor" inputmode="decimal" placeholder="100,00"></label><p id="troco"></p></div>
+<label>Observações gerais (opcional)<textarea name="obs" maxlength="200"></textarea></label>
+<p id="total" class="preco"></p>
+<div class="acoes"><a id="enviar" class="wa" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><button type="button" class="sec" data-fechar>Voltar</button></div>
+
+</form></dialog>
+
+<script>
+/* ===== CONFIGURAÇÃO: troque aqui ===== */
+const WHATSAPP="5531989707090";          // número que recebe os pedidos
+const TAXA=6;                            // taxa de entrega (0 = grátis)
+const DIAS=[0,2,3,4,5,6];                // dias abertos (0 = domingo)
+const ABRE=18, FECHA=23;                 // horário (horas cheias)
+const BORDAS=[["Sem borda recheada",[0,0,0]],["Catupiry",[12,12,14]],["Cheddar",[13,13,15]]];
+const TAM=["Pequena","Média","Gigante"], INFO=["25cm, 4 fatias","30cm, 6 fatias","35cm, 8 fatias"];
+/* PRODUTOS: #Categoria, depois nome|descrição|preço (pizzas: P|M|G) */
+const MENU=`#Pizzas tradicionais
+Marguerita|tomate, mt, manjericão|50.9|60.9|73.9
+Frango|frango desfiado, mt, or|50.9|60.9|73.9
+Frango com Catupiry|frango, catupiry, mt, or|51.9|60.9|75.9
+Frango à Bolonhesa|frango, molho à bolonhesa, or|51.9|60.9|75.9
+Calabresa|calabresa, mt, or|50.9|60.9|71.9
+Palmito|palmito, mt, or|51.9|60.9|73.9
+Palmito à Bolonhesa|palmito, molho à bolonhesa, mt, or|51.9|58.9|75.9
+Atum|atum, mt, or|51.9|61.9|74.9
+Lombo Canadense|lombo canadense, mt, or|51.9|61.9|74.9
+Lombo com Abacaxi|lombo canadense, abacaxi, or|51.9|60.9|75.9
+Lombo com Cheddar|lombo canadense, cheddar, mt, or|53.9|62.9|77.9
+Quatro Queijos|provolone, parmesão, catupiry, mt, or|51.9|61.9|74.9
+Presunto|presunto, mt, or|50.9|60.9|73.9
+Salaminho Italiano|salaminho italiano, mt, or|53.9|62.9|77.9
+Primavera|frango, milho verde, palmito, mt, or|50.9|59.9|74.9
+Moda da Casa|calabresa, palmito, milho verde, frango, presunto, mt, or|51.9|61.9|75.9
+Portuguesa|calabresa, palmito, milho verde, frango, ovo, presunto, bacon, cebola, pimentão, mt, or|51.9|60.9|75.9
+Suprema|milho verde, bacon, catupiry, mt, or|51.9|60.9|75.9
+Titõe|frango, milho, palmito, calabresa, bacon, champignon, mt, or|51.9|60.9|75.9
+Baiana|calabresa, pimenta calabresa, cebola, mt, or|49.9|58.9|72.9
+Bacon com Ovos|bacon, ovos, mt, or|47.9|59.9|73.9
+Fritas com Queijo e Bacon|fritas, queijo, bacon, mt, or|51.9|60.9|75.9
+Napolitana|tomate, alho, azeite, mt, or|49.9|58.9|72.9
+Calabresa com Doritos|calabresa, Doritos, mt, or|56.9|64.9|74.9
+Americana|presunto, tomate, bacon, ovo, cebola, manjericão, mt, or|51.9|60.9|75.9
+Milho com Bacon|milho verde, bacon, mt, or|49.9|58.9|73.9
+#Pizzas especiais
+Filé aos Quatro Queijos com Ruffles|filé mignon, molho quatro queijos, batata Ruffles, mt, or|65.9|77.9|89.9
+Camarão ao Catupiry|camarão, mt, catupiry, or|73.9|86.9|98.9
+Vegetariana|palmito, milho verde, champignon, pimentão, mt, or|50.9|59.9|74.9
+Salmão|salmão em postas, mt, or|55.9|65.9|82.9
+Tomate Seco com Rúcula|tomate seco, rúcula, mt, or|52.9|60.9|76.9
+Carne Seca com Catupiry|carne seca, catupiry, mt, or|50.9|59.9|73.9
+Carne Seca Especial|carne seca, catupiry, pimenta biquinho, mt, or|52.9|61.9|76.9
+Bacon com Alho-poró|bacon, palmito, alho-poró, mt, or|50.9|59.9|73.9
+Raul Seixas|presunto, cebola, azeitona preta, mt, or|50.9|58.9|73.9
+Quatro Carnes|presunto, calabresa, lombo, bacon, mt, or|50.9|58.9|73.9
+Provolone com Abacaxi|provolone, abacaxi|52.9|61.9|75.9
+Palmito Especial|palmito, tomate seco, catupiry, mt, or|55.9|62.9|78.9
+Paris|champignon paris, bacon, catupiry, manjericão, mt, or|55.9|62.9|78.9
+Gorgonzola Gourmet|gorgonzola, parmesão, catupiry, gergelim preto, mel, mt, or|55.9|62.9|78.9
+Marguerita ao Pesto|tomate, pesto, manjericão fresco, mt, or|52.9|60.9|75.9
+Aliche à Marcos|aliche, mt, or|73.9|86.9|98.9
+Gênova|tomate cereja, azeitonas pretas, pesto|52.9|60.9|77.9
+Magnífica|cream cheese, bacon, alho-poró, amêndoas laminadas|52.9|60.9|77.9
+#Pizzas doces
+Chocolate|creme de leite, brigadeiro, granulado|46.9|51.9|66.9
+Kit Kat|Kit Kat e chocolate|47.9|53.9|66.9
+Ouro Branco|creme de leite, brigadeiro, bombom Ouro Branco|48.9|54.9|67.9
+#Entradas
+Quibe com Catupiry|10 un., com maionese|35
+Coxinha de Frango com Catupiry|15 un., com molho rosé|35
+Coxinha de Costela|10 un., com molho rosé|54.9
+Pastel de Angu|10 un.|44.9
+Bolinho de Bacalhau|12 un., com molho picante|49.9
+Bolinho 3 Queijos|15 un., contém lactose|35
+Dadinho de Tapioca|10 un., geleia de pimenta, contém lactose|35
+Fritas||31.9
+Fritas com Queijo e Bacon||45.9
+Fritas com Queijo, Bacon e Cheddar||48.9
+Fritas da Casa|costelinha desfiada, muçarela, cheddar|48.9
+Pastéis Artesanais|10 un., carne e queijo|40.9
+Pastéis de Camarão|10 un.|49.9
+Batata Rústica da Casa|bacon e provolone|44.9
+Pão de Alho||13
+Pão de Alho com Provolone||16
+Pão de Alho com Bacon||16
+#Porções
+Asa Picante||34.9
+Asa Picante com Fritas||45.9
+Costelinha Picante|com mandioca frita|65.9
+Filé de Frango com Fritas|500g + 300g|81.9
+Filé Mignon com Fritas|500g + 300g|130.9
+Picanha com Fritas|500g + 300g|130.9
+Picanha com Mandioca|500g + 300g|130.9
+Filé ao Gorgonzola|500g, com torradas|140.9
+Contra Filé com Fritas|500g + 300g|120
+#Refeições
+Filé Mignon à Parmegiana|arroz e purê|147.9
+Frango à Parmegiana|arroz e purê|117.9
+Strogonoff de Filé Mignon|champignon, arroz, batata palha|130.9
+Strogonoff de Frango|champignon, arroz, batata palha|91.9
+Arroz||15
+Purê de Batata||22.9
+Arroz, Farofa e Vinagrete||32.9
+Salada Simples|alface e tomate|22.9
+Salada à Moda|alface, tomate, cenoura, rúcula, palmito, azeitona, milho|33.9
+Prato do João (infantil)|arroz, feijão, bife de filé, fritas|40.9
+#Massas
+Espaguete à Carbonara|ovo, bacon, pimentão, cebola, creme de leite|32
+Espaguete Alho e Óleo||27
+Espaguete à Bolonhesa||32
+Espaguete ao Bacon||28
+Espaguete com Bacon e Ovos||32
+Espaguete Vegetariano|palmito, milho, champignon, molho de tomate|32
+#Peixes
+Salmão à Kiko|batata sauté e arroz|140
+Salmão ao Molho de Alcaparras|arroz e purê|140
+Salmão ao Molho de Maracujá|arroz e purê|140
+Isca de Tilápia Empanada|fritas e molho rosé|85.9
+#Frios
+Azeitona||13
+Palmito||23
+Muçarela||23
+Provolone||28
+Salaminho Italiano||33
+Tábua de Frios|azeitona, palmito, muçarela, provolone, salaminho|89
+#Panquecas
+Panqueca de Frango||26
+Panqueca de Frango com Catupiry||27
+Panqueca de Presunto e Muçarela||26
+Panqueca de Bacon com Alho-poró||27
+#Sobremesas
+Petit Gateau|com sorvete de creme|29
+Brownie com Sorvete|sorvete de creme|27
+#Bebidas
+Coca-Cola KS||6.5
+Refrigerante Lata||9.9
+Refrigerante 600ml||12.5
+Refrigerante 2L||18.9
+Schweppes Citrus ou Tônica||9.9
+Água||4.5
+Água com Gás||5
+H2OH||8
+Suco Lata|uva, goiaba, manga, maracujá ou pêssego|9
+Red Bull||17.9
+#Sucos naturais
+Suco de Laranja||12
+Limonada Suíça|leite, limão, leite condensado|12
+Limonada||10
+Laranja com Morango||14
+Suco de Abacaxi||14
+Abacaxi com Hortelã||15
+Suco de Maracujá||14
+Morango com Leite|leite condensado|14
+Morango com Água||12
+#Cervejas e chopp
+Brahma 600ml||13.5
+Original 600ml||15.5
+Heineken 600ml||18.5
+Heineken Zero||11.9
+Stella Artois 600ml||17.5
+Stella Pure Gold 600ml||18.5
+Long Neck Stella Artois||10.9
+Long Neck Heineken||11.9
+Corona||11.9
+Long Neck Stella Pure Gold|sem glúten|11.9
+Chopp Laut Pilsen 300ml||9.9
+#Caipirinhas
+Caipirinha||18
+Caipiríssima||20
+Caipivodka||23
+Caipivodka Morango||25
+Caipivodka Maracujá||25
+Caipirinha de Morango||20
+Caipirinha da Casa|limão, morango, rapadura|25
+#Drinks sem álcool
+Casa Free|abacaxi, laranja, soda, maçã verde|25
+Casa Red|morango, frutas vermelhas, limão, água com gás|25
+Perfeito|morango, leite condensado, hortelã, citrus|25
+Soda Italiana|maçã verde, cranberry ou tangerina|25
+CasaKids|morango, leite condensado, citrus, marshmallow|25
+#Vinhos em taça
+Vinho Suave||15
+Vinho Seco||18`;
+let cat="";const P=[];
+MENU.split("\n").forEach(l=>{
+ if(l[0]=="#")return cat=l.slice(1);
+ let [n,d,...v]=l.split("|");v=v.map(Number);const pz=v.length==3;
+ d=d.replace(/\bmt\b/g,"molho de tomate").replace(/\bor\b/g,"orégano");
+ if(pz&&cat!="Pizzas doces")d="muçarela, "+d;
+ const emoji={"Pizzas tradicionais":"🍕","Pizzas especiais":"🍕","Pizzas doces":"🍫","Entradas":"🥟","Porções":"🍟","Refeições":"🍽️","Massas":"🍝","Peixes":"🐟","Frios":"🧀","Panquecas":"🥞","Sobremesas":"🍨","Bebidas":"🥤","Sucos naturais":"🍊","Cervejas e chopp":"🍺","Caipirinhas":"🍹","Drinks sem álcool":"🍓","Vinhos em taça":"🍷"}[cat];
+ P.push([cat,emoji,n,d,v[0],pz,pz&&cat!="Pizzas doces",v]);
+});
+/* ===== FIM DA CONFIGURAÇÃO ===== */
+const $=s=>document.querySelector(s);
+const R=v=>"R$ "+v.toFixed(2).replace(".",",");
+const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const link=(n,m)=>`https://wa.me/${n}?text=${encodeURIComponent(m)}`;
+let cart=[],atual;
+const f=$("#form"),E=f.elements;
+
+$("#falar").href=link(WHATSAPP,"Olá! Vim pelo cardápio digital.");
+$("#credito").href=link("5531989707090","Olá gostaria de saber como funciona contratação dos serviços?");
+
+function status(){
+ const d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+ const a=DIAS.includes(d.getDay())&&d.getHours()>=ABRE&&d.getHours()<FECHA;
+ $("#status").textContent=a?"🟢 Aberto agora":"🔴 Fechado agora";
+}
+status();setInterval(status,60000);
+$("#chips").innerHTML=[`🛵 Entrega ${TAXA?R(TAXA):"grátis"}`,`🕕 ${ABRE}h às ${FECHA}h`,"💳 Pix, cartão e dinheiro","🥡 Retirada no local"].map(t=>`<span>${t}</span>`).join("");
+
+const semAcento=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const NOVOS=["Aliche à Marcos","Gênova","Magnífica","Ouro Branco","Bolinho 3 Queijos"];
+function menu(){
+ const q=semAcento($("#busca").value);
+ const vis=P.map((p,i)=>[p,i]).filter(([p])=>semAcento(p[2]).includes(q));
+ const cats=[...new Set(vis.map(([p])=>p[0]))];
+ $("#nav").innerHTML=cats.map((c,i)=>`<a href="#c${i}" data-s="c${i}">${c}</a>`).join("");
+ $("#menu").innerHTML=cats.map((c,i)=>{
+  const its=vis.filter(([p])=>p[0]==c);
+  return `<section id="c${i}"><h2>${c} <small>${its.length} ${its.length==1?"item":"itens"}</small></h2>`+its.map(([p,n])=>{
+   const tags=[NOVOS.includes(p[2])&&'<b class="novo">Novo</b>',p[5]&&"3 tamanhos",p[5]&&"meio a meio",p[6]&&"borda recheada",/lactose/i.test(p[3])&&"contém lactose",/glúten/i.test(p[3])&&"sem glúten"].filter(Boolean).map(t=>t.startsWith("<")?t:`<i>${t}</i>`).join("");
+   const pr=p[5]?`<p class="tam">${["P","M","G"].map((t,k)=>`<span>${t} <b>${R(p[7][k])}</b></span>`).join("")}</p>`:`<p class="preco">${R(p[4])}</p>`;
+   return `<article class="item"><div class="foto" aria-hidden="true">${p[1]}</div><div><h3>${p[2]}</h3>${p[3]?`<p class="desc">${p[3]}</p>`:""}<div class="tags">${tags}</div>${pr}<button data-add="${n}">${p[5]?"Escolher tamanho":"Adicionar"}</button></div></article>`;
+  }).join("")+"</section>";
+ }).join("")||"<p><br>Nenhum produto com esse nome. Tente outra busca.</p>";
+ spy();
+}
+function spy(){
+ const links=[...document.querySelectorAll("#nav a")];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.dataset.s==e.target.id));const on=document.querySelector("#nav a.on");on&&on.scrollIntoView({inline:"center",block:"nearest"})}}),{rootMargin:"-30% 0px -65% 0px"});
+ document.querySelectorAll("#menu section").forEach(x=>io.observe(x));
+}
+$("#busca").oninput=menu;menu();
+
+function preco(){
+ if(!atual[5])return atual[4];
+ const i=+$("#iVar").value,m=$("#iMeio").value;
+ let v=atual[7][i];if(m!=="")v=Math.max(v,P[m][7][i]);
+ if(atual[6])v+=BORDAS[$("#iBorda").value][1][i];
+ return Math.round(v*100)/100;
+}
+const botao=()=>{
+ const i=+$("#iVar").value;
+ [...$("#iBorda").options].forEach((o,n)=>o.textContent=BORDAS[n][0]+(n?" (+"+R(BORDAS[n][1][i]||0)+")":""));
+ if(atual[5]){
+  [...$("#iVar").options].forEach((o,n)=>o.textContent=`${TAM[n]} (${INFO[n]}): ${R(atual[7][n])}`);
+  [...$("#iMeio").options].forEach(o=>{if(o.value!=="")o.textContent=`${P[o.value][2]}: ${R(P[o.value][7][i])}`});
+ }
+ $("#iAdd").textContent="Adicionar "+R(preco());
+};
+$("#menu").onclick=e=>{
+ const n=e.target.dataset.add;if(n===undefined)return;
+ atual=P[n];$("#iNome").textContent=atual[2];$("#iObs").value="";
+ $("#lMeio").hidden=!atual[5];$("#lVar").hidden=!atual[5];$("#lBorda").hidden=!atual[6];
+ $("#iVar").innerHTML=TAM.map((t,i)=>`<option value="${i}">${t} (${INFO[i]})</option>`).join("");
+ $("#iBorda").innerHTML=BORDAS.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join("");
+ $("#iMeio").innerHTML='<option value="">Um sabor só</option>'+P.map((p,i)=>p[5]&&p!==atual?`<option value="${i}">${p[2]}</option>`:"").join("");
+ botao();$("#dItem").showModal();
+};
+$("#iVar").onchange=$("#iBorda").onchange=$("#iMeio").onchange=botao;
+$("#iAdd").onclick=()=>{
+ const m=atual[5]?$("#iMeio").value:"";
+ const v=[atual[5]&&TAM[$("#iVar").value],atual[6]&&$("#iBorda").value>0&&"borda "+BORDAS[$("#iBorda").value][0]].filter(Boolean).join(", ");
+ const obs=$("#iObs").value.trim(),nome=m!==""?`½ ${atual[2]} + ½ ${P[m][2]}`:atual[2];
+ const igual=cart.find(c=>c.nome==nome&&c.v==v&&c.obs==obs);
+ igual?igual.q++:cart.push({nome,v,obs,p:preco(),q:1});
+ $("#dItem").close();render();
+};
+
+const sub=()=>cart.reduce((s,c)=>s+c.p*c.q,0);
+const taxa=()=>E.tipo.value=="Entrega"?TAXA:0;
+const total=()=>Math.round((sub()+taxa())*100)/100;
+function render(){
+ const q=cart.reduce((s,c)=>s+c.q,0);
+ $("#barra").textContent=`🛒 ${q} ${q==1?"item":"itens"} | ${R(sub())}`;
+ $("#lista").innerHTML=cart.map((c,i)=>`<div class="linha"><div><b>${c.nome}</b> ${c.v?"("+c.v+")":""}<br>${c.obs?"Obs: "+esc(c.obs)+"<br>":""}${R(c.p*c.q)}</div><div style="white-space:nowrap"><button data-i="${i}" data-d="-1" aria-label="Diminuir">−</button> ${c.q} <button data-i="${i}" data-d="1" aria-label="Aumentar">+</button><button class="sec" data-i="${i}" data-d="0" aria-label="Remover">✕</button></div></div>`).join("")||"<p>Carrinho vazio. Escolha um item no cardápio.</p>";
+ $("#finalizar").hidden=!cart.length;
+}
+$("#lista").onclick=e=>{
+ const {i,d}=e.target.dataset;if(i===undefined)return;
+ cart[i].q=d==0?0:cart[i].q+ +d;cart=cart.filter(c=>c.q>0);render();
+};
+render();
+$("#barra").onclick=()=>$("#dCarrinho").showModal();
+$("#finalizar").onclick=()=>{$("#dCarrinho").close();atualiza();$("#dForm").showModal()};
+document.querySelectorAll("[data-fechar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+/* aceita 100, 100,00, 100.00 ou 1.000,00 */
+const dinheiro=s=>{s=s.replace(/[R$\s]/g,"");if(s.includes(",")||/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"").replace(",",".");return /^\d+(\.\d{1,2})?$/.test(s)?+s:NaN};
+function atualiza(){
+ $("#end").hidden=E.tipo.value!="Entrega";
+ $("#bTroco").hidden=E.pag.value!="Dinheiro";
+ $("#lValor").hidden=E.precisa.value!="Sim";
+ $("#aviso").textContent=E.pag.value.startsWith("Cartão")?"O pagamento será feito na maquininha, na entrega ou retirada.":E.pag.value=="Pix"?"A chave Pix será enviada pelo estabelecimento no WhatsApp.":"";
+ const v=dinheiro(E.valor.value);
+ $("#troco").textContent=E.precisa.value=="Sim"&&v>=total()?"Troco a devolver: "+R(v-total()):"";
+ $("#total").textContent=`Total: ${R(total())}${taxa()?" (com entrega de "+R(TAXA)+")":""}`;
+}
+f.oninput=e=>{
+ if(e.target==E.tel){const d=E.tel.value.replace(/\D/g,"").slice(0,11);E.tel.value=d.replace(/^(\d{2})(\d)/,"($1) $2").replace(/(\d)(\d{4})$/,"$1-$2")}
+ atualiza();
+};
+
+function erro(campo,msg){
+ const s=document.createElement("span");s.className="erro";s.textContent=msg;campo.after(s);
+}
+f.onsubmit=e=>e.preventDefault();
+let texto="";
+$("#enviar").onclick=e=>{
+ atualiza();
+ f.querySelectorAll(".erro").forEach(x=>x.remove());
+ const t=n=>E[n].value.trim();
+ if(!cart.length)return e.preventDefault();
+ if(t("nome").length<2)erro(E.nome,"Informe seu nome.");
+ if(!/^[1-9]{2}9?\d{8}$/.test(t("tel").replace(/\D/g,"")))erro(E.tel,"Informe o telefone com DDD.");
+ if(!t("tipo"))erro(E.tipo,"Escolha entrega ou retirada.");
+ if(t("tipo")=="Entrega")[["rua","Informe a rua."],["num","Informe o número."],["bairro","Informe o bairro."]].forEach(([n,m])=>t(n)||erro(E[n],m));
+ if(!t("pag"))erro(E.pag,"Escolha a forma de pagamento.");
+ let troco="";
+ if(t("pag")=="Dinheiro"){
+  const v=dinheiro(t("valor"));
+  if(!t("precisa"))erro(E.precisa,"Responda se precisa de troco.");
+  else if(t("precisa")=="Não")troco="Não precisa";
+  else if(!(v>=total()))erro(E.valor,"Informe um valor igual ou maior que "+R(total())+".");
+  else troco=`Troco para ${R(v)} (devolver ${R(v-total())})`;
+ }
+ const primeiro=f.querySelector(".erro");
+ if(primeiro){e.preventDefault();return primeiro.previousElementSibling.focus()}
+ const msg=curta=>[
+  "🛒 NOVO PEDIDO - Cardápio Modelo",
+  "👤 Cliente: "+t("nome"),"📱 Telefone: "+t("tel"),"📋 ITENS:",
+  ...cart.map(c=>`${c.q}x ${c.nome}${c.v?" ("+c.v+")":""} - ${R(c.p*c.q)}${c.obs&&!curta?"\nObs: "+c.obs:""}`),
+  "💰 Subtotal: "+R(sub()),
+  "🛵 Taxa de entrega: "+(taxa()?R(taxa()):"Grátis"),
+  "✅ TOTAL: "+R(total()),
+  "📦 Tipo: "+t("tipo"),
+  t("tipo")=="Entrega"?"📍 Endereço: "+["rua","num","bairro","comp","ref"].map(t).filter(Boolean).join(", "):"",
+  "💳 Pagamento: "+t("pag"),
+  troco?"💵 Troco: "+troco:"",
+  "📝 Observações: "+(curta?"(resumido, confirmar com o cliente)":t("obs")||"Nenhuma")
+ ].filter(Boolean).join("\n");
+ texto=msg(false);
+ if(link(WHATSAPP,texto).length>4000)texto=msg(true);
+ $("#enviar").href=link(WHATSAPP,texto);   // o próprio toque no link abre o WhatsApp
+};
+</script>
+</body>
+</html>
